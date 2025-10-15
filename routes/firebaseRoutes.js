@@ -3,58 +3,90 @@ const express = require('express');
 const router = express.Router();
 const svc = require('../services/firebaseService');
 
-
-// Crear casa
-router.post('/houses', async (req, res) => {
-try {
-const { id, address, municipality, social_stratum } = req.body;
-if (!id || !address) return res.status(400).json({ error: 'Falta id o address' });
-await svc.createHouse(id, { address, municipality, social_stratum });
-res.json({ ok: true, message: 'Casa creada' });
-} catch (err) {
-console.error(err);
-res.status(500).json({ error: 'Error creando casa' });
-}
+// Ruta de prueba
+router.get('/test', (req, res) => {
+  res.json({ status: 'ok', message: 'Firebase conectado' });
 });
 
+// Crear hogar
+router.post('/home', async (req, res) => {
+  try {
+    const { id, address, municipality, social_stratum } = req.body;
+    if (!id || !address) return res.status(400).json({ error: 'Falta id o address' });
 
-// Obtener todas las casas
-router.get('/houses', async (req, res) => {
-try {
-const houses = await svc.getAllHouses();
-res.json(houses);
-} catch (err) {
-console.error(err);
-res.status(500).json({ error: 'Error leyendo casas' });
-}
+    await svc.createHouse(id, { address, municipality, social_stratum });
+    res.json({ ok: true, message: 'Hogar creado' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error creando hogar' });
+  }
 });
 
-
-// Obtener casa por id
-router.get('/houses/:id', async (req, res) => {
-try {
-const house = await svc.getHouseById(req.params.id);
-if (!house) return res.status(404).json({ error: 'Casa no encontrada' });
-res.json(house);
-} catch (err) {
-console.error(err);
-res.status(500).json({ error: 'Error leyendo casa' });
-}
+// Obtener todos los hogares
+router.get('/home', async (req, res) => {
+  try {
+    const homes = await svc.getAllHouses();
+    res.json(homes);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error leyendo hogares' });
+  }
 });
 
+// Obtener hogar por id
+router.get('/home/:id', async (req, res) => {
+  try {
+    const home = await svc.getHouseById(req.params.id);
+    if (!home) return res.status(404).json({ error: 'Hogar no encontrado' });
+    res.json(home);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error leyendo hogar' });
+  }
+});
 
 // Agregar beneficiario
-router.post('/houses/:id/beneficiaries', async (req, res) => {
-try {
-const beneficiary = req.body;
-await svc.addBeneficiary(req.params.id, beneficiary);
-res.json({ ok: true });
-} catch (err) {
-console.error(err);
-res.status(500).json({ error: 'Error agregando beneficiario' });
-}
+router.post('/home/:id/beneficiaries', async (req, res) => {
+  try {
+    await svc.addBeneficiary(req.params.id, req.body);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error agregando beneficiario' });
+  }
 });
 
-
 // Leer beneficiarios
+router.get('/home/:id/beneficiaries', async (req, res) => {
+  try {
+    const list = await svc.getBeneficiaries(req.params.id);
+    res.json(list);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error leyendo beneficiarios' });
+  }
+});
+
+// Agregar programa
+router.post('/home/:id/programs', async (req, res) => {
+  try {
+    await svc.addProgram(req.params.id, req.body);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error agregando programa' });
+  }
+});
+
+// Leer programas
+router.get('/home/:id/programs', async (req, res) => {
+  try {
+    const list = await svc.getPrograms(req.params.id);
+    res.json(list);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error leyendo programas' });
+  }
+});
+
 module.exports = router;

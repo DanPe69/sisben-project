@@ -11,7 +11,8 @@ app.use(express.json());
 
 
 // Rutas API
-app.use('/api', firebaseRoutes);
+app.use('/api/firebase', firebaseRoutes);
+console.log("Rutas de Firebase cargadas en /api/firebase");
 
 
 // Servir frontend estático

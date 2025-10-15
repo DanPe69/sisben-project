@@ -1,0 +1,6 @@
+body { font-family: Arial, Helvetica, sans-serif; background: #f4f7fb; color: #222; }
+.container { max-width: 900px; margin: 24px auto; padding: 16px; }
+.card { background: #fff; padding: 16px; margin-bottom: 16px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+input { padding: 8px; margin: 6px 6px 6px 0; }
+button { padding: 8px 12px; }
+ul { list-style: none; padding-left: 0; }

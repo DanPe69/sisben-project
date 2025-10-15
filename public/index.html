@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las Dos Torres - Firestore UI</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<h1>Las Dos Torres — Admin</h1>
+
+
+<section class="card">
+<h2>Crear Casa</h2>
+<form id="createHouseForm">
+<input id="houseId" placeholder="id (ej: casa1)" required>
+<input id="address" placeholder="Dirección" required>
+<input id="municipality" placeholder="Municipio">
+<input id="stratum" placeholder="Estrato" type="number">
+<button type="submit">Crear</button>
+</form>
+<div id="createMsg"></div>
+</section>
+
+
+<section class="card">
+<h2>Casas</h2>
+<button id="loadHouses">Cargar casas</button>
+<ul id="housesList"></ul>
+</section>
+
+
+<section class="card">
+<h2>Beneficiarios (selecciona una casa)</h2>
+<input id="houseForBenef" placeholder="id de casa (ej: casa1)">
+<form id="addBenefForm">
+<input id="bName" placeholder="Nombre" required>
+<input id="bAge" placeholder="Edad" type="number">
+<button type="submit">Agregar beneficiario</button>
+</form>
+<button id="loadBenefs">Cargar beneficiarios</button>
+<ul id="benefList"></ul>
+</section>
+
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
